@@ -9,7 +9,7 @@ Status: **implemented, not yet tested in game.**
 
 ## Usage
 
-On the loading screen, hold **Escape** for two seconds to cancel and return to the main menu.
+On the loading screen, hold **Escape** for one second to cancel and return to the main menu.
 A hint at the bottom of the loading screen shows the key and the hold progress.
 
 Settings (Pulsar plugin list → Cancel Loading → config):
@@ -18,7 +18,7 @@ Settings (Pulsar plugin list → Cancel Loading → config):
 |---|---|---|
 | Enabled | on | Turn the feature on or off |
 | Cancel key | Escape | Key (with optional Ctrl/Alt/Shift) to hold |
-| Hold time | 2 s | How long to hold the key; 0 cancels on the first press |
+| Hold time | 1 s | How long to hold the key; 0 cancels on the first press |
 | Show hint | on | Show the hint text on the loading screen |
 
 While the world itself loads, the key is only checked between loading steps (see below), so a

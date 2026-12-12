@@ -14,7 +14,7 @@ public class Config : INotifyPropertyChanged
 
     private bool enabled = true;
     private Binding cancelKey = new Binding(MyKeys.Escape);
-    private float holdSeconds = 2f;
+    private float holdSeconds = 1f;
     private bool showHint = true;
 
     #endregion
