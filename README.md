@@ -26,17 +26,21 @@ cancel can take a moment to land. Keep holding the key until the screen changes.
 
 ## Development
 
-Built from [CometWorks/client-plugin-template](https://github.com/CometWorks/client-plugin-template)
-(commit `dd13b6e`). The template's full guide is kept in [Docs/TemplateGuide.md](Docs/TemplateGuide.md).
+Started from [CometWorks/client-plugin-template](https://github.com/CometWorks/client-plugin-template)
+(commit `dd13b6e`), with the unused parts (preloader, transpiler and publicizer tooling, setup script,
+examples) removed. See the template for its full guide.
 
 - Build: `dotnet build` (on Linux only `net10.0` is built).
-- Local paths live in `Directory.Build.props.user` (not committed): `Bin64` points at the Steam game
-  install and `Pulsar` at the Pulsar folder. Each successful build deploys to
-  `<Pulsar>/Legacy/Local/CancelLoading/` (`Interim` is used instead once that folder exists).
+- Game path: `Bin64` is auto-detected from Steam. To override it, create `Directory.Build.props.user`
+  (not committed) with `<Project><PropertyGroup><Bin64>...</Bin64></PropertyGroup></Project>`.
+- Testing: add the repository as a Pulsar dev folder (start Pulsar with `-sources`, Sources button,
+  `CancelLoading.xml`), so Pulsar compiles it from source on game start. Setting `<Pulsar>` in
+  `Directory.Build.props.user` makes each build copy the DLL into Pulsar's `Local` folder instead;
+  don't enable both, or the patches run twice.
 - Plugin version: `Version.Build.props`. PluginHub registration: `CancelLoading.xml`.
-- Code: `ClientPlugin/LoadingCancel.cs` (hold-to-cancel state and raw key polling) and
-  `ClientPlugin/Patches/MyGuiScreenLoadingPatch.cs` (all Harmony patches). The template's example
-  patches were removed.
+- Code: `ClientPlugin/LoadingCancel.cs` (hold-to-cancel state and raw key polling),
+  `ClientPlugin/Patches/MyGuiScreenLoadingPatch.cs` (all Harmony patches), `ClientPlugin/Config.cs`
+  (settings). `ClientPlugin/Settings/` is the template's settings dialog generator.
 
 ## Design notes
 
