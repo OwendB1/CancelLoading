@@ -1,134 +1,61 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Text;
 using ClientPlugin.Settings;
 using ClientPlugin.Settings.Elements;
 using ClientPlugin.Settings.Tools;
-using Sandbox.Graphics.GUI;
 using VRage.Input;
-using VRageMath;
 
 namespace ClientPlugin;
-
-public enum ExampleEnum
-{
-    FirstAlpha,
-    SecondBeta,
-    ThirdGamma,
-    AndTheDelta,
-    Epsilon,
-}
 
 public class Config : INotifyPropertyChanged
 {
     #region Options
 
-    // TODO: Define your configuration options and their default values
-    // An option added later can default differently on a new deployment than on an existing one:
-    // private bool newOption = ConfigStorage.IsNewDeployment;
-    private bool toggle = true;
-    private int integer = 2;
-    private float number = 0.1f;
-    private string text = "Default Text";
-    private ExampleEnum dropdown = ExampleEnum.FirstAlpha;
-    private Color color = Color.Cyan;
-    private Color colorWithAlpha = new Color(0.8f, 0.6f, 0.2f, 0.5f);
-    private Binding keybind = new Binding(MyKeys.None);
+    private bool enabled = true;
+    private Binding cancelKey = new Binding(MyKeys.Escape);
+    private float holdSeconds = 1f;
+    private bool showHint = true;
 
     #endregion
 
     #region User interface
 
-    // TODO: Settings dialog title
-    public readonly string Title = "Config Demo";
+    public readonly string Title = "Cancel Loading";
 
-    [Separator("Some settings")]
-    // TODO: Settings dialog controls, one property for each configuration option
-
-    [Checkbox(description: "Checkbox Tooltip")]
-    public bool Toggle
+    [Checkbox(description: "Allow cancelling a world or server load from the loading screen")]
+    public bool Enabled
     {
-        get => toggle;
-        set => SetField(ref toggle, value);
+        get => enabled;
+        set => SetField(ref enabled, value);
+    }
+
+    [Keybind(description: "Key to hold on the loading screen to cancel loading and return to the main menu")]
+    public Binding CancelKey
+    {
+        get => cancelKey;
+        set => SetField(ref cancelKey, value);
     }
 
     [Slider(
-        -1f,
-        10f,
-        1f,
-        SliderAttribute.SliderType.Integer,
-        description: "Integer Slider Tooltip, enabled by the checkbox",
-        enabledBy: nameof(Toggle)
-    )]
-    public int Integer
-    {
-        get => integer;
-        set => SetField(ref integer, value);
-    }
-
-    [Slider(
-        -5f,
-        4.5f,
-        0.5f,
+        0f,
+        3f,
+        0.25f,
         SliderAttribute.SliderType.Float,
-        description: "Float Slider Tooltip",
-        unit: "m/s"
+        description: "How long the cancel key must be held, so a stray key press does not cancel (0 = instant)",
+        unit: "s"
     )]
-    public float Number
+    public float HoldSeconds
     {
-        get => number;
-        set => SetField(ref number, value);
+        get => holdSeconds;
+        set => SetField(ref holdSeconds, value);
     }
 
-    [Textbox(description: "Textbox Tooltip")]
-    public string Text
+    [Checkbox(description: "Show the cancel hint on the loading screen")]
+    public bool ShowHint
     {
-        get => text;
-        set => SetField(ref text, value);
-    }
-
-    [Dropdown(description: "Dropdown Tooltip")]
-    public ExampleEnum Dropdown
-    {
-        get => dropdown;
-        set => SetField(ref dropdown, value);
-    }
-
-    [Separator("More settings")]
-    [Color(description: "RGB color")]
-    public Color Color
-    {
-        get => color;
-        set => SetField(ref color, value);
-    }
-
-    [Color(hasAlpha: true, description: "RGBA color")]
-    public Color ColorWithAlpha
-    {
-        get => colorWithAlpha;
-        set => SetField(ref colorWithAlpha, value);
-    }
-
-    [Keybind(description: "Keybind Tooltip - Unbind by right clicking the button")]
-    public Binding Keybind
-    {
-        get => keybind;
-        set => SetField(ref keybind, value);
-    }
-
-    [Button(description: "Button Tooltip")]
-    public void Button()
-    {
-        MyGuiSandbox.AddScreen(
-            MyGuiSandbox.CreateMessageBox(
-                MyMessageBoxStyleEnum.Info,
-                buttonType: MyMessageBoxButtonsType.OK,
-                messageText: new StringBuilder("You clicked me!"),
-                messageCaption: new StringBuilder("Custom Button Function"),
-                size: new Vector2(0.6f, 0.5f)
-            )
-        );
+        get => showHint;
+        set => SetField(ref showHint, value);
     }
 
     #endregion
