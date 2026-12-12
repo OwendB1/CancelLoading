@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<PluginData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+
+    <!-- The ID of your plugin, never change this -->
+    <Id>B5B5F549-DE5B-4CC7-9CDC-1F89276BDC4D</Id>
+
+    <!-- GitHub repository ID -->
+    <RepoId>OwendB1/CancelLoading</RepoId>
+
+    <!-- The name of your plugin that will appear in the plugin list -->
+    <FriendlyName>Cancel Loading</FriendlyName>
+
+    <!-- The author name that you want to appear in the plugin list -->
+    <Author>OwendB1</Author>
+
+    <!-- Optional tooltip for the plugin in the plugin list -->
+    <Tooltip>Cancel loading into a world and return to the main menu.</Tooltip>
+
+    <!-- Optional plugin description. If omitted, this will be the same as the Tooltip. 1000 characters max. -->
+    <Description>Misclicked a world or server? Press the cancel key on the loading screen to abort the load and return to the main menu, instead of waiting for the whole world to load and then quitting.</Description>
+
+    <!-- Only source code in the Directory entries listed in SourceDirectories is compiled. Exclude any test projects or similar. -->
+    <SourceDirectories>
+        <Directory>ClientPlugin</Directory>
+    </SourceDirectories>
+
+    <!-- To specify required NuGet packages, use a list of PackageReference tags.
+    <NuGetReferences>
+      <PackageReference Include="OVRSharp" Version="1.2.0" />
+    </NuGetReferences> 
+    -->
+
+    <!-- Optional tag that specifies what dependencies this plugin has. Dependencies will be automatically enabled when this plugin is enabled.
+    <DependencyIds>
+      <Id>viktor-ferenczi/se-performance-improvements</Id>
+    </DependencyIds> 
+    -->
+
+    <!-- Optional tag that restricts the plugin to specific runtimes (case insensitive: CLR for .NET Framework, Mono for Proton, CoreCLR for .NET 10). List multiple, comma separated. If omitted, the plugin loads on all runtimes.
+    <Runtimes>CLR,CoreCLR</Runtimes>
+    -->
+
+    <!-- Optional tag that restricts the plugin to specific platforms (case insensitive: Windows, Linux, Proton). List multiple, comma separated. If omitted, the plugin loads on all platforms.
+    <Platforms>Windows,Linux</Platforms>
+    -->
+
+    <!-- Optional tag that specifies whether the plugin is hidden. Hidden plugins only appear when they are enabled or searched for in the search box.
+    <Hidden>true</Hidden>
+    -->
+
+    <!-- The current plugin version's commit hash -->
+    <Commit>TODO Git commit hash</Commit>
+
+    <!-- Optional list of alternate versions of the plugin, use it for test or custom builds
+    <AlternateVersions>
+      <Version>
+        <Name>Version Name</Name>
+        <Commit>Commit hash</Commit>
+      </Version>
+    </AlternateVersions> 
+    -->
+    
+    <!-- Assets
+    <Asset Name="AssetFolder" Path="Fixtures/folder"/>
+    <Asset Name="RemoteArchive" Url="https://example.com/archive.zip" Sha256="..." Extract="true"/>
+    <Asset Name="RemoteReference" Url="https://example.com/AssemblyFileName.dll" Sha256="..." FileName="CustomName.dll" Reference="true"/>
+    -->
+
+    <!-- Feel free to delete the comments and the commented out optional blocks once you're done. -->
+
+</PluginData>
